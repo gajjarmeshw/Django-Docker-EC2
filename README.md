@@ -1,5 +1,6 @@
-# Django-Docker-EC2-todo
-A simple todo app built with django
+# Django-Docker-EC2
+
+A simple to-do app built with Django, containerised with Docker and deployed to an AWS EC2 instance.
 
 ### Setup
 To get this repository, run the following command inside your git enabled terminal
@@ -34,3 +35,11 @@ $ python manage.py runserver
 
 Once the server is hosted, head over to http://127.0.0.1:8000/todos for the App.
 
+### Run with Docker
+
+```bash
+docker build -t django-todo .
+docker run -d -p 8000:8000 -e DJANGO_SECRET_KEY=change-me django-todo
+```
+
+On EC2, install Docker, clone the repo, run the same two commands and open port 8000 in the instance's security group. The app is then at `http://<public-ip>:8000/todos`.
